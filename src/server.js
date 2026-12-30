@@ -6,6 +6,8 @@ import cookieParser from "cookie-parser";
 import { connectDB } from "./config/db.js";
 import { initSocket } from "./socket/socket.js";
 import authRoutes from "./routes/authRoutes.js";
+import postRoutes from "./routes/postRoutes.js";
+import messageRoutes from "./routes/messageRoutes.js";
 
 dotenv.config();
 
@@ -23,9 +25,12 @@ app.use(express.json({ limit: "10mb" }));
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/posts", postRoutes);
+app.use("/api/messages", messageRoutes);
 
 // Socket.io Initialization
-initSocket(httpServer);
+const io = initSocket(httpServer);
+app.set("io", io);
 
 // Health Check Route
 app.get("/", (req, res) => {
